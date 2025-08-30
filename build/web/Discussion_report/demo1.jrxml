@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="demo1" language="groovy" pageWidth="842" pageHeight="595" orientation="Landscape" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="290cad44-e50c-4907-972e-2c46f63813d5">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<subDataset name="dataset1" uuid="436d4def-469a-458a-8d03-e1c57d605c61"/>
+	<queryString language="SQL">
+		<![CDATA[SELECT
+     post_answers.`id` AS post_answers_id,
+     post_answers.`q_id` AS post_answers_q_id,
+     post_answers.`answer_code` AS post_answers_answer_code,
+     post_answers.`user_name` AS post_answers_user_name,
+     post_answers.`description` AS post_answers_description
+FROM
+     `post_answers` post_answers]]>
+	</queryString>
+	<field name="post_answers_id" class="java.lang.Integer"/>
+	<field name="post_answers_q_id" class="java.lang.Integer"/>
+	<field name="post_answers_answer_code" class="java.lang.String"/>
+	<field name="post_answers_user_name" class="java.lang.String"/>
+	<field name="post_answers_description" class="java.lang.String"/>
+	<group name="post_answers_id">
+		<groupExpression><![CDATA[$F{post_answers_id}]]></groupExpression>
+	</group>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="79" splitType="Stretch">
+			<line>
+				<reportElement x="116" y="37" width="100" height="1" uuid="8fd8ab9d-f0aa-4d16-903a-a4e8c29b0e27"/>
+			</line>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="35" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="0" width="160" height="20" uuid="da371da3-f5c1-4830-ac34-48f9a4d9c872"/>
+				<text><![CDATA[post_answers_id]]></text>
+			</staticText>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band height="35" splitType="Stretch">
+			<staticText>
+				<reportElement x="160" y="0" width="160" height="20" uuid="79153db7-ce9a-47dc-9bb2-50e7abda34a7"/>
+				<text><![CDATA[post_answers_q_id]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="320" y="0" width="160" height="20" uuid="b14ad31e-9fd7-4052-8906-3096e89d0427"/>
+				<text><![CDATA[post_answers_answer_code]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="480" y="0" width="160" height="20" uuid="98b40b7e-1ff4-4916-8c65-1652dbc4f269"/>
+				<text><![CDATA[post_answers_user_name]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="640" y="0" width="160" height="20" uuid="48775305-4757-45dd-9601-c53ef608e1cc"/>
+				<text><![CDATA[post_answers_description]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="125" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="0" width="160" height="20" uuid="f88a100e-8b5e-45f8-936d-485005424e8d"/>
+				<textFieldExpression><![CDATA[$F{post_answers_id}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="160" y="0" width="160" height="20" uuid="9c77f124-4285-4f4a-9e40-df203b1dbc8b"/>
+				<textFieldExpression><![CDATA[$F{post_answers_q_id}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="320" y="0" width="160" height="20" uuid="990b21e5-cecc-4bdd-9252-916c4583512f"/>
+				<textFieldExpression><![CDATA[$F{post_answers_answer_code}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="480" y="0" width="160" height="20" uuid="8717eb26-9cfd-4562-ac41-7f8611c83303"/>
+				<textFieldExpression><![CDATA[$F{post_answers_user_name}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="640" y="0" width="160" height="20" uuid="f3f9f4d3-caa5-4055-bb6c-2512d6e44116"/>
+				<textFieldExpression><![CDATA[$F{post_answers_description}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="45" splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="54" splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band height="42" splitType="Stretch"/>
+	</summary>
+</jasperReport>

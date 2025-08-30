@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="job3" language="groovy" pageWidth="842" pageHeight="595" orientation="Landscape" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="99c3b813-8560-4ad8-a636-8e649ea7f572">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="salary" class="java.lang.String">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[SELECT
+     job.`id` AS job_id,
+     job.`jobtitle` AS job_jobtitle,
+     job.`jname` AS job_jname,
+     job.`education` AS job_education,
+     job.`Img` AS job_Img,
+     job.`Date` AS job_Date,
+     job.`Time` AS job_Time,
+     job.`place` AS job_place,
+     job.`link` AS job_link,
+     job.`sal` AS job_sal
+FROM
+     `job` job where sal <= $P{salary};]]>
+	</queryString>
+	<field name="job_id" class="java.lang.Integer"/>
+	<field name="job_jobtitle" class="java.lang.String"/>
+	<field name="job_jname" class="java.lang.String"/>
+	<field name="job_education" class="java.lang.String"/>
+	<field name="job_Img" class="java.lang.String"/>
+	<field name="job_Date" class="java.sql.Date"/>
+	<field name="job_Time" class="java.sql.Time"/>
+	<field name="job_place" class="java.lang.String"/>
+	<field name="job_link" class="java.lang.String"/>
+	<field name="job_sal" class="java.lang.String"/>
+	<group name="job_id">
+		<groupExpression><![CDATA[$F{job_id}]]></groupExpression>
+	</group>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="79" splitType="Stretch"/>
+	</title>
+	<pageHeader>
+		<band height="35" splitType="Stretch">
+			<line>
+				<reportElement x="9" y="27" width="791" height="1" uuid="d3f83cf9-5fe3-4d79-aaff-12eeb0912482"/>
+			</line>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band height="52" splitType="Stretch">
+			<staticText>
+				<reportElement x="18" y="0" width="62" height="20" uuid="a4786ad0-0e54-4178-ba67-23c0ed791123"/>
+				<textElement>
+					<font size="12"/>
+				</textElement>
+				<text><![CDATA[Id]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="80" y="0" width="80" height="20" uuid="67112fb8-a9fe-4185-ba1a-e6ec2d2f75cb"/>
+				<textElement>
+					<font size="12"/>
+				</textElement>
+				<text><![CDATA[Title]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="160" y="0" width="80" height="20" uuid="5ff2cdb9-ece6-48a0-9042-b2bdd40329a0"/>
+				<textElement>
+					<font size="12"/>
+				</textElement>
+				<text><![CDATA[Name]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="240" y="0" width="80" height="20" uuid="f47102d2-4ddb-409a-b299-3768666e0819"/>
+				<textElement>
+					<font size="12"/>
+				</textElement>
+				<text><![CDATA[Education]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="320" y="0" width="80" height="20" uuid="33763568-fe57-4712-8d6c-c251affef0af"/>
+				<textElement>
+					<font size="12"/>
+				</textElement>
+				<text><![CDATA[Image]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="400" y="0" width="80" height="20" uuid="7ee770a3-b285-4a66-8c3d-1df6b096b31c"/>
+				<textElement>
+					<font size="12"/>
+				</textElement>
+				<text><![CDATA[Date]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="480" y="0" width="80" height="20" uuid="f088009c-f27d-4ed7-9af2-520859df76c9"/>
+				<textElement>
+					<font size="12"/>
+				</textElement>
+				<text><![CDATA[Time]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="560" y="0" width="80" height="20" uuid="4de3a4ce-03db-4a12-90ac-39303e56a17b"/>
+				<textElement>
+					<font size="12"/>
+				</textElement>
+				<text><![CDATA[Place]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="640" y="0" width="80" height="20" uuid="67a5783b-800d-4c4e-a183-73890b43efd0"/>
+				<textElement>
+					<font size="12"/>
+				</textElement>
+				<text><![CDATA[LInk]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="720" y="0" width="80" height="20" uuid="babd83e0-6e74-44c0-91ae-6d36b2c45dad"/>
+				<textElement>
+					<font size="12"/>
+				</textElement>
+				<text><![CDATA[Salary]]></text>
+			</staticText>
+			<line>
+				<reportElement x="0" y="30" width="800" height="1" uuid="69c683f9-632b-49c5-8fd5-17a453f93097"/>
+			</line>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="37" splitType="Stretch">
+			<textField>
+				<reportElement x="18" y="0" width="62" height="20" uuid="40e424b8-b11d-457b-a2af-551c530fba8a"/>
+				<textFieldExpression><![CDATA[$F{job_id}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="80" y="0" width="80" height="20" uuid="cb663e73-6e8c-4177-8740-973e2907972e"/>
+				<textFieldExpression><![CDATA[$F{job_jobtitle}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="160" y="0" width="80" height="20" uuid="a77afad4-1156-45db-a431-71dee4265606"/>
+				<textFieldExpression><![CDATA[$F{job_jname}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="240" y="0" width="80" height="20" uuid="44e1d160-34c2-41b2-8b4d-13e5b10b83eb"/>
+				<textFieldExpression><![CDATA[$F{job_education}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="320" y="0" width="80" height="20" uuid="c5db2101-c82a-4d72-9344-1954097c8a42"/>
+				<textFieldExpression><![CDATA[$F{job_Img}]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd/MM/yyyy">
+				<reportElement x="400" y="0" width="80" height="20" uuid="8b213541-9c98-4e6e-92a1-56529109df93"/>
+				<textFieldExpression><![CDATA[$F{job_Date}]]></textFieldExpression>
+			</textField>
+			<textField pattern="h.mm a">
+				<reportElement x="480" y="0" width="80" height="20" uuid="59004da5-d3c6-47ad-b2df-f932f6667176"/>
+				<textFieldExpression><![CDATA[$F{job_Time}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="560" y="0" width="80" height="20" uuid="aac62930-291d-4692-9205-6072c05bfb2b"/>
+				<textFieldExpression><![CDATA[$F{job_place}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="640" y="0" width="80" height="20" uuid="d5a07e9a-ea44-4257-9694-d22cf422d30e"/>
+				<textFieldExpression><![CDATA[$F{job_link}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="720" y="0" width="80" height="20" uuid="eb3656ab-515a-4c24-a661-00d63d2bae54"/>
+				<textFieldExpression><![CDATA[$F{job_sal}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="45" splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="54" splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band height="42" splitType="Stretch"/>
+	</summary>
+</jasperReport>
